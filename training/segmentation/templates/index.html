@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+```
+<title>AeroGuard v2</title>
+
+<meta charset="UTF-8">
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Segoe UI',sans-serif;
+    }
+
+    body{
+        background:#f8fafc;
+    }
+
+    .navbar{
+
+        background:#0f172a;
+        color:white;
+
+        padding:20px 40px;
+
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .logo{
+
+        font-size:28px;
+        font-weight:bold;
+    }
+
+    .subtitle{
+
+        color:#94a3b8;
+        font-size:14px;
+    }
+
+    .hero{
+
+        text-align:center;
+        padding:60px 20px;
+    }
+
+    .hero h1{
+
+        color:#0f172a;
+        font-size:48px;
+    }
+
+    .hero p{
+
+        color:#64748b;
+        margin-top:15px;
+        font-size:18px;
+    }
+
+    .upload-card{
+
+        background:white;
+
+        width:900px;
+
+        margin:auto;
+
+        padding:40px;
+
+        border-radius:20px;
+
+        box-shadow:0 10px 30px rgba(0,0,0,0.1);
+
+        text-align:center;
+    }
+
+    .file-input{
+
+        margin-top:20px;
+    }
+
+    .btn{
+
+        margin-top:20px;
+
+        background:#2563eb;
+
+        color:white;
+
+        border:none;
+
+        padding:12px 24px;
+
+        border-radius:10px;
+
+        cursor:pointer;
+
+        font-size:16px;
+    }
+
+    .btn:hover{
+
+        background:#1d4ed8;
+    }
+
+    .cards{
+
+        width:90%;
+
+        margin:50px auto;
+
+        display:grid;
+
+        grid-template-columns:repeat(4,1fr);
+
+        gap:20px;
+    }
+
+    .card{
+
+        background:white;
+
+        padding:25px;
+
+        border-radius:16px;
+
+        box-shadow:0 6px 20px rgba(0,0,0,0.08);
+
+        text-align:center;
+    }
+
+    .card h3{
+
+        color:#64748b;
+    }
+
+    .card h1{
+
+        margin-top:10px;
+    }
+
+    .green{
+
+        color:#22c55e;
+    }
+
+    .orange{
+
+        color:#f59e0b;
+    }
+
+    .red{
+
+        color:#ef4444;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<div class="navbar">
+
+    <div>
+
+        <div class="logo">
+
+            AeroGuard v2
+
+        </div>
+
+        <div class="subtitle">
+
+            AI-Powered Wildfire Intelligence Platform
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="hero">
+
+    <h1>
+
+        Wildfire Monitoring Dashboard
+
+    </h1>
+
+    <p>
+
+        Burned Area Analysis • Fire Detection • Smoke Detection
+
+    </p>
+
+</div>
+
+
+<div class="upload-card">
+
+    <h2>
+
+        Upload Satellite Image
+
+    </h2>
+
+    <form
+        action="/predict"
+        method="POST"
+        enctype="multipart/form-data">
+
+        <input
+            class="file-input"
+            type="file"
+            name="image"
+            required>
+
+        <br>
+
+        <button
+            class="btn"
+            type="submit">
+
+            Analyze Image
+
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="cards">
+
+    <div class="card">
+
+        <h3>Burned Area</h3>
+
+        <h1>--%</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Fire Count</h3>
+
+        <h1 class="red">--</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Smoke Count</h3>
+
+        <h1 class="orange">--</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Risk Level</h3>
+
+        <h1 class="green">--</h1>
+
+    </div>
+
+</div>
+```
+
+</body>
+
+</html>

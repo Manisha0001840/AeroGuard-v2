@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+.venv/
+
+# Training Outputs
+runs/
+results/
+
+# Flask Uploads
+training/segmentation/static/uploads/*
+training/segmentation/static/results/*
+
+# VS Code
+.vscode/
+
+# Dataset
+dataset/
+
+# Model checkpoints (optional if too large)
+*.pt
+*.pth

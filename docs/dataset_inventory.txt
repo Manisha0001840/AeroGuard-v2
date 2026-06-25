@@ -1,0 +1,224 @@
+==================================================
+DATASET RECORD #1  
+==================================================
+
+Dataset Name:
+wildfire.v11
+
+Source:
+Roboflow Universe
+
+Download Date:
+17-06-2026
+
+Version:
+11
+
+Images:
+2850
+
+Classes:
+- Fire
+- Smoke                           
+
+Image Types:
+- Drone Images
+- Forest Images
+- Aerial Images
+
+Annotation Type:
+Bounding Box
+
+Export Format:
+YOLOv8
+
+Quality Review:
+Good
+
+Class Mapping:
+Fire  -> wildfire
+Smoke -> smoke
+
+Used For:
+AeroGuard v2.0
+
+Status:
+Approved
+
+==================================================
+DATASET RECORD #2  
+==================================================
+
+Dataset: NASA FIRMS VIIRS
+Type: CSV
+Purpose:
+- Thermal anomaly
+- Hotspot mapping
+- Fire intensity
+Status: Approved
+
+
+==================================================
+DATASET RECORD #3  
+==================================================
+
+AEROGUARD V2 - DATASET INVENTORY
+
+==================================================
+DATASET 1 : WILDFIRE.V11 (ROBOFLOW)
+===================================
+
+Source:
+Roboflow Universe
+
+Dataset Version:
+wildfire.v11
+
+Images:
+~2863
+
+Format:
+YOLOv8 Detection
+
+Classes:
+
+* Fire
+* Smoke
+
+Current Mapping:
+Fire  -> Hotspot
+Smoke -> Smoke
+
+Folder Location:
+dataset/raw_datasets/
+
+Purpose:
+
+* Smoke Detection
+* Active Fire Detection
+* YOLOv8 Training
+
+Status:
+Approved
+
+Priority:
+High
+
+Notes:
+This is the primary dataset for the current AeroGuard detection model.
+
+==================================================
+DATASET 2 : NASA FIRMS VIIRS
+============================
+
+Source:
+NASA FIRMS
+
+File:
+J2_VIIRS_C2_South_Asia_7d.csv
+
+Format:
+CSV
+
+Contains:
+
+* Latitude
+* Longitude
+* Brightness Temperature
+* FRP (Fire Radiative Power)
+* Confidence Score
+* Date
+* Time
+
+Classes Supported:
+
+* Thermal Anomaly
+* Hotspot Intelligence
+
+Folder Location:
+dataset/raw_datasets/nasa_firms_viirs/
+
+Purpose:
+
+* Thermal Analysis
+* Hotspot Mapping
+* Fire Risk Assessment
+* Future GIS Integration
+
+Status:
+Approved
+
+Priority:
+High
+
+Notes:
+Not used directly for YOLO training.
+Used for analytics and wildfire intelligence.
+
+==================================================
+DATASET 3 : WILDFIRE BURNED AREA SEGMENTATION
+=============================================
+
+Source:
+Kaggle
+
+Samples:
+517 Image-Mask Pairs
+
+Format:
+Multispectral TIFF
+
+Bands:
+12
+
+Structure:
+images/
+labels/
+
+Task:
+Binary Segmentation
+
+Classes:
+
+* Burned Area
+* Background
+
+Folder Location:
+dataset/raw_datasets/burned_area_segmentation/
+
+Purpose:
+
+* Burned Area Assessment
+* Post-Fire Analysis
+* Segmentation Training
+
+Status:
+Approved
+
+Priority:
+High
+
+Notes:
+Requires TIFF inspection and conversion before model training.
+Will be used in AeroGuard v2 Burned Area Module.
+
+==================================================
+TARGET AEROGUARD V2 CLASSES
+===========================
+
+0 -> Smoke
+1 -> Hotspot
+2 -> Thermal_Anomaly
+3 -> Burned_Area
+
+==================================================
+DATASET COLLECTION STATUS
+=========================
+
+Smoke             ✓ Available
+Hotspot           ✓ Available
+Thermal Anomaly   ✓ Available
+Burned Area       ✓ Available
+
+Overall Status:
+Dataset Collection Complete (Phase 1)
