@@ -13,8 +13,13 @@ from flask import (
 )
 
 import os
+
+from datetime import datetime
 from overlay_utils import create_overlay
 from fire_utils import detect_fire_smoke
+from pdf_report import generate_report
+from spread_utils import estimate_fire_spread
+
 
 app = Flask(__name__)
 
@@ -24,10 +29,25 @@ app = Flask(__name__)
 
 UPLOAD_FOLDER = "static/uploads"
 
+RESULT_FOLDER = "static/results"
+
+REPORT_FOLDER = "static/reports"
+
 os.makedirs(
     UPLOAD_FOLDER,
     exist_ok=True
 )
+
+os.makedirs(
+    RESULT_FOLDER,
+    exist_ok=True
+)
+
+os.makedirs(
+    REPORT_FOLDER,
+    exist_ok=True
+)
+
 
 # ------------------------------------------
 # Home Page
@@ -154,6 +174,59 @@ def predict():
         "Keep first aid kit ready"
     ]
 
+    # ------------------------------------------
+# Fire Spread Estimation
+# ------------------------------------------
+
+    spread_speed, spread_direction, containment_priority, estimated_area = estimate_fire_spread(
+
+        burned_percent,
+
+        fire_count,
+
+        smoke_count
+
+)
+# ------------------------------------------
+# Analysis Time
+# ------------------------------------------
+
+    analysis_time = datetime.now().strftime(
+    "%d %b %Y %I:%M %p"
+)
+#-------------------------------------------
+# Generate PDF Report
+# ------------------------------------------
+
+    pdf_filename = (
+        image.filename.rsplit(".", 1)[0]
+        + "_report.pdf"
+        )
+
+    pdf_path = os.path.join(
+        REPORT_FOLDER,
+        pdf_filename
+    )
+
+    generate_report(
+
+        pdf_path,
+
+        burned_percent,
+
+        fire_count,
+
+        smoke_count,
+
+        risk_level,
+
+        analysis_time,
+
+        recommendations,
+
+        precautions
+
+    )   
 # ------------------------------------------
 # Render Result Page
 # ------------------------------------------
@@ -191,9 +264,53 @@ def predict():
         recommendations,
 
         precautions=
-        precautions
+        precautions,
+        
+        analysis_time=
+        analysis_time,
+
+        pdf_file=
+        "reports/" + pdf_filename,
+        
+        spread_speed=
+        spread_speed,
+
+        spread_direction=
+        spread_direction,
+
+        containment_priority=
+        containment_priority,
+
+        estimated_area=
+        estimated_area,
+        
+    
+    
 
     )
+  # ------------------------------------------
+
+    
+    # ------------------------------------------
+# Download Report
+# ------------------------------------------
+
+@app.route("/download/<filename>")
+
+def download_report(filename):
+
+    from flask import send_from_directory
+
+    return send_from_directory(
+
+        REPORT_FOLDER,
+
+        filename,
+
+        as_attachment=True
+
+    )
+    
 # ------------------------------------------
 # Main
 # ------------------------------------------

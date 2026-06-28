@@ -2,9 +2,11 @@
 
 <html>
   <head>
-    ```
+    
     <title>AeroGuard Analysis Results</title>
 
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
       * {
         margin: 0;
@@ -36,13 +38,11 @@
         padding: 40px 0;
       }
 
-      .cards {
-        display: grid;
-
-        grid-template-columns: repeat(4, 1fr);
-
-        gap: 20px;
-      }
+      .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
 
       .card {
         background: white;
@@ -169,23 +169,45 @@
         color: #dc2626;
       }
 
-      .rec-card {
-        background: #f8fafc;
+      i{
 
-        padding: 15px;
+    color:#2563eb;
 
-        margin-bottom: 10px;
+    margin-right:10px;
 
-        border-radius: 10px;
+}
 
-        border-left: 5px solid #2563eb;
-      }
+.card h3 i{
+
+    color:#f97316;
+
+}
+
+.section h2 i{
+
+    color:#2563eb;
+
+}
+
+      table{
+
+    font-size:18px;
+
+}
+
+td{
+
+    border-bottom:1px solid #e2e8f0;
+
+    padding:15px;
+
+}
     </style>
-    ```
+    
   </head>
 
   <body>
-    ```
+  
     <div class="navbar">
       <h1>AeroGuard v2 Results</h1>
     </div>
@@ -193,46 +215,25 @@
     <div class="container">
       <div class="cards">
         <div class="card">
-          <h3>Burned Area</h3>
+          <h3><i class="fa-solid fa-fire"></i> Burned Area</h3>
           <h1>{{ burned_percent }}%</h1>
         </div>
 
         <div class="card">
-          <h3>Fire Count</h3>
+          <h3><i class="fa-solid fa-fire-flame-curved"></i> Fire Count</h3>
           <h1>{{ fire_count }}</h1>
         </div>
 
         <div class="card">
-          <h3>Smoke Count</h3>
+          <h3><i class="fa-solid fa-smog"></i> Smoke Count</h3>
           <h1>{{ smoke_count }}</h1>
         </div>
 
-        <div class="card">
-          <h3>Risk Level</h3>
-
-          <div
-            class="badge {% if risk_level == 'LOW' %} low {% elif risk_level == 'MODERATE' %} moderate {% else %} high {% endif %}"
-          >
-            {{ risk_level }} RISK
-          </div>
-
-          <div class="gauge-container">
-            <div class="gauge-bar">
-              <div
-                class="gauge-fill"
-                style="
-                width:
-                {{ risk_score }}%;
-                "
-              ></div>
-            </div>
-          </div>
         </div>
-      </div>
 
       <div class="images">
         <div class="image-card">
-          <h3>Original Image</h3>
+          <h3><i class="fa-solid fa-image"></i> Original Image</h3>
 
           <img
             src="{{ url_for('static',
@@ -243,7 +244,7 @@
         </div>
 
         <div class="image-card">
-          <h3>Burned Area Overlay</h3>
+          <h3><i class="fa-solid fa-layer-group"></i> Burned Area Overlay</h3>
 
           <img
             src="{{ url_for('static',
@@ -254,7 +255,7 @@
         </div>
 
         <div class="image-card">
-          <h3>Fire & Smoke Detection</h3>
+          <h3><i class="fa-solid fa-crosshairs"></i> Fire & Smoke Detection</h3>
 
           <img
             src="{{ url_for('static',
@@ -267,25 +268,251 @@
 
       <
       <div class="section">
-        <h2>AI Recommendations</h2>
+        <h2><i class="fa-solid fa-robot"></i> AI Recommendations</h2>
 
-        {% for item in recommendations %}
+        <p style="
+color:#64748b;
+margin-top:10px;
+margin-bottom:20px;
+line-height:1.6;
+">
+The following recommendations are automatically generated based on the AI analysis of the uploaded image.
+</p>
 
-        <div class="rec-card">🚒 {{ item }}</div>
-
-        {% endfor %}
-      </div>
-
-      <div class="section">
-        <h2>Safety Precautions</h2>
 
         {% for item in precautions %}
 
-        <div class="rec-card">⚠ {{ item }}</div>
+<div class="rec-card">
+
+    <i class="fa-solid fa-shield-halved"></i>
+
+    {{ item }}
+
+</div>
+
+{% endfor %}
+
+      </div>
+
+      <div class="section">
+
+    <h2><i class="fa-solid fa-chart-line"></i> Analysis Summary</h2>
+
+    <table
+        style="
+        width:100%;
+        margin-top:20px;
+        border-collapse:collapse;
+        ">
+
+        <tr>
+
+            <td><strong>Burned Area</strong></td>
+
+            <td>{{ burned_percent }}%</td>
+
+        </tr>
+
+        <tr>
+
+            <td><strong>Fire Count</strong></td>
+
+            <td>{{ fire_count }}</td>
+
+        </tr>
+
+        <tr>
+
+            <td><strong>Smoke Count</strong></td>
+
+            <td>{{ smoke_count }}</td>
+
+        </tr>
+
+        <tr>
+
+            <td><strong>Risk Level</strong></td>
+
+            <td>{{ risk_level }}</td>
+
+        </tr>
+
+        <tr>
+
+    <td><strong>Spread Speed</strong></td>
+
+    <td>{{ spread_speed }}</td>
+
+</tr>
+
+<tr>
+
+    <td><strong>Spread Direction</strong></td>
+
+    <td>{{ spread_direction }}</td>
+
+</tr>
+
+<tr>
+
+    <td><strong>Containment Priority</strong></td>
+
+    <td>{{ containment_priority }}</td>
+
+</tr>
+
+<tr>
+
+    <td><strong>Estimated Burned Area</strong></td>
+
+    <td>{{ estimated_area }}%</td>
+
+</tr>
+
+    </table>
+
+</div>
+
+      <div class="section">
+
+    <h2>
+        <i class="fa-solid fa-chart-line"></i>
+        Fire Spread Intelligence
+    </h2>
+
+    <div class="cards" style="margin-top:25px;">
+
+        <div class="card">
+
+            <h3>
+                <i class="fa-solid fa-gauge-high"></i>
+                Spread Speed
+            </h3>
+
+            <h1>{{ spread_speed }}</h1>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                <i class="fa-solid fa-compass"></i>
+                Direction
+            </h3>
+
+            <h1>{{ spread_direction }}</h1>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                <i class="fa-solid fa-shield-halved"></i>
+                Priority
+            </h3>
+
+            <h1>{{ containment_priority }}</h1>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                <i class="fa-solid fa-tree"></i>
+                Estimated Area
+            </h3>
+
+            <h1>{{ estimated_area }}%</h1>
+
+        </div>
+
+    </div>
+
+</div>
+
+      <div class="section">
+        <h2><i class="fa-solid fa-triangle-exclamation"></i> Safety Precautions</h2>
+
+
+        <p style="
+color:#64748b;
+margin-top:10px;
+margin-bottom:20px;
+line-height:1.6;
+">
+Follow these precautions to minimize risk and ensure the safety of people and emergency responders.
+</p>
+        {% for item in precautions %}
+
+        <div class="rec-card">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    {{ item }}
+</div>
 
         {% endfor %}
       </div>
     </div>
-    ```
+    
+    <div
+style="
+text-align:center;
+margin-top:40px;
+">
+
+    <a
+    href="/"
+    style="
+    background:#2563eb;
+    color:white;
+    padding:14px 28px;
+    text-decoration:none;
+    border-radius:10px;
+    margin-right:15px;
+    font-weight:bold;
+    ">
+
+        Analyze Another Image
+
+    </a>
+
+    <a
+    href="{{ url_for('download_report', filename=pdf_file.split('/')[-1]) }}"
+    style="
+    background:#16a34a;
+    color:white;
+    padding:14px 28px;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+    ">
+
+        Download PDF Report
+
+    </a>
+
+</div>
+  
+    <footer
+style="
+margin-top:60px;
+padding:20px;
+background:#0f172a;
+color:white;
+text-align:center;
+font-size:15px;
+">
+
+<b>AeroGuard v2</b>
+
+<br><br>
+
+AI-Powered Wildfire Detection and Risk Assessment System
+
+<br><br>
+
+Developed using Flask • PyTorch • YOLOv8 • OpenCV
+
+</footer>
+
   </body>
 </html>

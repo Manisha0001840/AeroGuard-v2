@@ -5,20 +5,22 @@ __pycache__/
 # Virtual Environment
 .venv/
 
-# Training Outputs
-runs/
-results/
-
-# Flask Uploads
-training/segmentation/static/uploads/*
-training/segmentation/static/results/*
-
 # VS Code
 .vscode/
 
-# Dataset
-dataset/
+# Generated files
+training/segmentation/static/uploads/*
+training/segmentation/static/results/*
+training/segmentation/static/reports/*
 
-# Model checkpoints (optional if too large)
-*.pt
-*.pth
+# Keep folders
+!training/segmentation/static/uploads/.gitkeep
+!training/segmentation/static/results/.gitkeep
+!training/segmentation/static/reports/.gitkeep
+
+# Training outputs
+runs/
+results/
+
+# Ignore datasets
+dataset/
