@@ -821,9 +821,6 @@ Passionate about:
 
 https://github.com/Manisha0001840
 
-**LinkedIn**
-
-> Replace this with your LinkedIn profile URL.
 
 ---
 
