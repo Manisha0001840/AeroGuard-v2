@@ -821,6 +821,10 @@ Passionate about:
 
 https://github.com/Manisha0001840
 
+**LinkedIn**
+
+> www.linkedin.com/in/
+manisha-kanwar0001
 
 ---
 
